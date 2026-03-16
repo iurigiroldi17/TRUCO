@@ -26,6 +26,17 @@ export default function App() {
 
       <Text style={styles.numero}>Eles: {eles}</Text>
       <Button title="+ Eles" onPress={() => setEles(eles + 1)} />
+
+      {/* Botões de aposta Truco para Nós */}
+      <Text style={[styles.numero, { marginTop: 20 }]}>Apostas Nós</Text>
+      <View style={styles.botoes}>
+        <Button title="Truco +3" onPress={() => setNos(nos + 3)} />
+        <Button title="Seis +6" onPress={() => setNos(nos + 6)} />
+        <Button title="Nove +9" onPress={() => setNos(nos + 9)} />
+        <Button title="Doze +12" onPress={() => setNos(nos + 12)} />
+      </View>
+
+      {/* Você pode criar outra linha de apostas para "Eles" se quiser */}
     </View>
   );
 }
@@ -47,7 +58,8 @@ const styles = StyleSheet.create({
   },
   botoes: {
     flexDirection: 'row',
-    gap: 10,
+    justifyContent: 'space-between',
+    gap: 10, // se der erro, pode remover o gap
     marginBottom: 20,
   },
 });
